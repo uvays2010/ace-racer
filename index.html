@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ace Racer — Katta Oʻyin</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles/game.css">
+  <link rel="stylesheet" href="styles/ui.css">
+</head>
+<body>
+  <main class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">Ace Racer</div>
+      <p class="description">Katta mashinalar, neon zonalar, kengaytirilgan dunyo va ajoyib HUD bilan juda katta poyga tajribasi.</p>
+
+      <details class="settings-details">
+        <summary>Sozlamalar</summary>
+        <div class="settings-content">
+          <section class="panel-card menu-panel">
+            <h2>Asosiy Menyu</h2>
+            <div class="menu-grid">
+              <button class="menu-button" id="garageMenu">Garaj</button>
+              <button class="menu-button" id="shopMenu">Do'kon</button>
+              <button class="menu-button" id="eventsMenu">Tadbirlar</button>
+              <button class="menu-button" id="rankedMenu">Reyting</button>
+              <button class="menu-button" id="friendsMenu">Do'stlar</button>
+              <button class="menu-button" id="clubMenu">Klub</button>
+              <button class="menu-button" id="mailMenu">Pochta</button>
+              <button class="menu-button" id="missionsMenu">Vazifalar</button>
+              <button class="menu-button" id="battlePassMenu">Battle Pass</button>
+              <button class="menu-button" id="leaderboardMenu">Liderlar</button>
+            </div>
+          </section>
+
+      <section class="panel-card car-panel">
+        <h2>Mashina haqida</h2>
+        <div class="panel-list">
+          <div class="panel-item"><strong>Nomi</strong><span id="carName">Neo</span></div>
+          <div class="panel-item"><strong>Max. tezlik</strong><span id="carSpeed">0</span></div>
+          <div class="panel-item"><strong>Yopishqoqlik</strong><span id="carGrip">0</span></div>
+          <div class="panel-item"><strong>Hiss</strong><span id="carFeel">Balanced</span></div>
+        </div>
+      </section>
+
+      <section class="panel-card">
+        <h2>Garaj</h2>
+        <div class="panel-list">
+          <div class="panel-item"><strong>Kategoriya</strong><span id="carCategory">Tezlik</span></div>
+          <div class="panel-item"><strong>Ultimativ</strong><span id="carUltimate">Tezlik portlashi</span></div>
+          <div class="panel-item"><strong>Dvigatel</strong><span id="tuneEngine">1</span></div>
+          <div class="panel-item"><strong>Nitro</strong><span id="tuneNitro">1</span></div>
+          <div class="panel-item"><strong>Boshqaruv</strong><span id="tuneHandling">1</span></div>
+          <div class="panel-item"><strong>Barqarorlik</strong><span id="tuneStability">1</span></div>
+          <div class="panel-item"><strong>Max. tezlik</strong><span id="tuneTopSpeed">1</span></div>
+        </div>
+        <button class="panel-action" id="upgradeBtn">Yangilash</button>
+      </section>
+
+      <section class="panel-card">
+        <h2>Grafika</h2>
+        <div class="panel-list">
+          <div class="panel-item">
+            <strong>Sifat</strong>
+            <select id="graphicsSelect" class="panel-select">
+              <option>Silliq</option>
+              <option selected>Yuqori</option>
+              <option>Ultra</option>
+              <option>Ekstrem</option>
+            </select>
+          </div>
+          <div class="panel-item">
+            <strong>Kadr/sek</strong>
+            <select id="fpsSelect" class="panel-select">
+              <option>30</option>
+              <option selected>60</option>
+              <option>90</option>
+              <option>120</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel-card">
+        <h2>Kamera</h2>
+        <div class="panel-list">
+          <div class="panel-item">
+            <strong>Masofa</strong>
+            <select id="cameraDistanceSelect" class="panel-select">
+              <option value="0.8">Yaqin</option>
+              <option value="1.0" selected>O'rtacha</option>
+              <option value="1.2">Uzoq</option>
+            </select>
+          </div>
+          <div class="panel-item">
+            <strong>Balandlik</strong>
+            <select id="cameraHeightSelect" class="panel-select">
+              <option value="0.20">Past</option>
+              <option value="0.24" selected>Normal</option>
+              <option value="0.30">Yuqori</option>
+            </select>
+          </div>
+          <div class="panel-item"><strong>Drift Kamera</strong><input id="driftCamToggle" type="checkbox" checked></div>
+          <div class="panel-item"><strong>Dinamik Kamera</strong><input id="dynamicCamToggle" type="checkbox"></div>
+        </div>
+      </section>
+
+      <section class="panel-card">
+        <h2>Reyting va Klub</h2>
+        <div class="panel-list">
+          <div class="panel-item"><strong>Rejim</strong><span id="modeName">Oddiy</span></div>
+          <div class="panel-item"><strong>Daraja</strong><span id="rankName">Bronza</span></div>
+          <div class="panel-item"><strong>Oltin</strong><span id="goldAmount">1580</span></div>
+          <div class="panel-item"><strong>Firuz</strong><span id="gemsAmount">82</span></div>
+          <div class="panel-item"><strong>Chiptalar</strong><span id="ticketsAmount">12</span></div>
+          <div class="panel-item"><strong>Klub tangalari</strong><span id="clubCoinsAmount">70</span></div>
+        </div>
+      </section>
+
+      <section class="panel-card">
+        <h2>Kunlik tekshiruv</h2>
+        <div class="panel-list">
+          <div class="panel-item"><strong>Pochta</strong><button class="mini-btn" id="mailBtn">Ochish</button></div>
+          <div class="panel-item"><strong>Kunlik sovrin</strong><button class="mini-btn" id="dailyRewardBtn">Olish</button></div>
+          <div class="panel-item"><strong>Vazifalar</strong><button class="mini-btn" id="tasksBtn">Ko‘rish</button></div>
+          <div class="panel-item"><strong>Tadbirlar</strong><button class="mini-btn" id="eventBtn">Tekshirish</button></div>
+          <div class="panel-item"><strong>Klub sovrinlari</strong><button class="mini-btn" id="clubRewardBtn">Olish</button></div>
+        </div>
+      </section>
+
+      <section class="panel-card">
+        <h2>Boshqaruvlar</h2>
+        <div class="panel-list">
+          <div class="panel-item"><strong>← / →</strong><span>Harakatlanish.</span></div>
+          <div class="panel-item"><strong>↑</strong><span>Tezlikni oshirish.</span></div>
+          <div class="panel-item"><strong>N</strong><span>Nitro.</span></div>
+          <div class="panel-item"><strong>U</strong><span>Ultimativ kuch.</span></div>
+          <div class="panel-item"><strong>Kamera</strong><span>Kamera rejimi.</span></div>
+          <div class="panel-item"><strong>Mashina</strong><span>Mashinani almashtirish.</span></div>
+        </div>
+      </section>
+
+      <section class="panel-card">
+        <h2>Telefon uchun boshqarish</h2>
+        <div class="mobile-guide">
+          <div class="guide-block">
+            <strong>2 barmoq</strong>
+            <ul>
+              <li>Chap barmoq chap tomonda.</li>
+              <li>O‘ng barmoq o‘ng tomonda.</li>
+              <li>Katta barmoqlar bilan bosish.</li>
+              <li>Eng oson va qulay usul.</li>
+            </ul>
+          </div>
+          <div class="guide-block">
+            <strong>3 barmoq</strong>
+            <ul>
+              <li>Ikki katta barmoq va bir ko‘rsatkich barmoq.</li>
+              <li>Drift va Nitro uchun tez javob beradi.</li>
+              <li>Yaxshiroq boshqaruv imkonini beradi.</li>
+            </ul>
+          </div>
+          <div class="guide-block">
+            <strong>4 barmoq</strong>
+            <ul>
+              <li>Claw usuli: ikki ko‘rsatkich barmoq tepada, ikki katta barmoq pastda.</li>
+              <li>Ko‘proq tugmalarni bir vaqtning o‘zida boshqarish mumkin.</li>
+              <li>Professional o‘yinchilarga mos.</li>
+              <li>O‘rganish biroz vaqt oladi.</li>
+            </ul>
+          </div>
+          <div class="guide-block guide-note">
+            <strong>Telefonni ushlash</strong>
+            <ul>
+              <li>Telefonni ikki qo‘l bilan ushlang.</li>
+              <li>Barmoqlaringiz bilan mahkam tuting.</li>
+              <li>Telefon 30–40 sm masofada bo‘lsin.</li>
+              <li>Qo‘llarni stolga yoki tizzaga tayab qo‘yish qulay.</li>
+            </ul>
+          </div>
+          <div class="guide-block guide-note">
+            <strong>Sozlamalar</strong>
+            <ul>
+              <li>Batareya 50% va undan yuqori bo‘lsin.</li>
+              <li>Energiya tejash rejimini o‘chirib qo‘ying.</li>
+              <li>Keraksiz ilovalarni yoping.</li>
+              <li>Yaxshi internet/Wi-Fi ishlating.</li>
+            </ul>
+          </div>
+          <div class="guide-block guide-highlight">
+            <strong>Eng qulay yo‘l</strong>
+            <ul>
+              <li>Yangi boshlovchilar → 2 barmoq.</li>
+              <li>Tajribali o‘yinchilar → 3 barmoq.</li>
+              <li>Katta tajribaga ega o‘yinchilar → 4 barmoq.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+      </div>
+      </details>
+    </aside>
+
+    <section class="game-shell">
+      <div class="hud-panel">
+        <div class="hud-card"><span>Zona</span><strong id="zone">Neon Shahri</strong></div>
+        <div class="hud-card"><span>Ball</span><strong id="score">0</strong></div>
+        <div class="hud-card"><span>Masofa</span><strong id="distance">0</strong>m</div>
+        <div class="hud-card"><span>Tezlik</span><strong id="speed">1.0</strong>x</div>
+        <div class="hud-card"><span>Shild</span><strong id="shield">0</strong></div>
+        <div class="hud-card wide"><span>Holat</span><strong id="status">Poygaga tayyor</strong></div>
+      </div>
+
+      <div class="canvas-wrap">
+        <canvas id="gameCanvas" width="760" height="980"></canvas>
+        <div class="zone-banner" id="zoneBanner">KATTA POYGA BOSHLANMOQDA</div>
+        <div class="mobile-hud">
+          <div class="speed-display">
+            <span class="speed-value" id="hudSpeed">0</span>
+            <span class="speed-unit">km/s</span>
+          </div>
+          <div class="race-stats">
+            <div class="lap-pill">1/2 HALQA</div>
+            <div class="ms-display">00:00.000</div>
+          </div>
+        </div>
+        <div class="countdown-overlay" id="countdownOverlay">
+          <div class="countdown-text" id="countdownText">3</div>
+          <div class="perfect-text" id="perfectText"></div>
+        </div>
+        <div class="mobile-controls">
+          <button class="mobile-btn mobile-left" id="mobileLeftBtn">←</button>
+          <button class="mobile-btn mobile-right" id="mobileRightBtn">→</button>
+          <button class="mobile-btn mobile-gas" id="mobileGasBtn">GAZ</button>
+          <button class="mobile-btn mobile-start" id="mobileStartBtn">BOSHLASH</button>
+          <button class="mobile-btn mobile-drift" id="mobileDriftBtn">DRIFT</button>
+          <button class="mobile-btn mobile-brake" id="mobileBrakeBtn">TORMOZ</button>
+          <button class="mobile-btn mobile-nitro" id="mobileNitroBtn">NITRO</button>
+          <button class="mobile-btn mobile-ultimate" id="mobileUltimateBtn">ULT</button>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button class="control-btn" id="leftBtn">←</button>
+        <button class="control-btn" id="startBtn">Boshlash</button>
+        <button class="control-btn" id="rightBtn">→</button>
+        <button class="control-btn" id="nitroBtn">Nitro</button>
+        <button class="control-btn" id="ultimateBtn">Ultimativ</button>
+        <button class="control-btn" id="cameraBtn">Kamera: 3-chi</button>
+        <button class="control-btn" id="carBtn">Mashina: Neo</button>
+      </div>
+
+      <footer>Ace Racer — zonalar, mashinalar va kamera rejimlari bilan modul dizayn.</footer>
+    </section>
+  </main>
+  <script type="module" src="script.js"></script>
+</body>
+</html>
